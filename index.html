@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LogicLab — платформа логических загадок и ИИ-решатель головоломок по тексту и скриншотам.">
+  <title>LogicLab — логические загадки и ИИ-решатель</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Фоновое свечение -->
+  <div class="glow-blob blob-1" aria-hidden="true"></div>
+  <div class="glow-blob blob-2" aria-hidden="true"></div>
+  <div class="glow-blob blob-3" aria-hidden="true"></div>
+
+  <!-- Шапка -->
+  <header class="header">
+    <a class="logo" href="#" id="logoLink" data-i18n-aria="logoAria" aria-label="LogicLab — в главное меню">
+      <svg class="logo-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18h6"/>
+        <path d="M10 22h4"/>
+        <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/>
+      </svg>
+      <span class="logo-text">LogicLab</span>
+    </a>
+
+    <div class="header-right">
+      <!-- Переключатель языка: RU | EN | UZ -->
+      <div id="langSwitch" class="lang-switch" role="group" data-i18n-aria="langAria" aria-label="Язык интерфейса">
+        <button type="button" class="lang-btn is-active" data-lang="ru" lang="ru" aria-pressed="true" title="Русский">RU</button>
+        <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button>
+        <button type="button" class="lang-btn" data-lang="uz" lang="uz" aria-pressed="false" title="O‘zbekcha">UZ</button>
+      </div>
+
+      <!-- Профиль: аватар, ник, очки / решено / ошибки -->
+      <button type="button" id="profileBtn" class="profile-chip" hidden data-i18n-aria="openProfile" aria-label="Открыть профиль" data-i18n-title="editProfile" title="Изменить профиль">
+        <span id="headerAvatar" class="avatar" aria-hidden="true">🦊</span>
+        <span class="profile-meta">
+          <span id="headerName" class="profile-name">Игрок</span>
+          <span class="profile-stats">
+            <span class="pstat pstat-points" id="headerPointsWrap" data-i18n-title="titlePoints" title="Очки">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>
+              <b id="headerPoints">0</b>
+            </span>
+            <span class="pstat pstat-ok" data-i18n-title="titleSolved" title="Решено правильно">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <b id="headerSolved">0</b>
+            </span>
+            <span class="pstat pstat-err" data-i18n-title="titleErrors" title="Ошибки">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              <b id="headerErrors">0</b>
+            </span>
+          </span>
+        </span>
+      </button>
+
+      <button type="button" id="openApiModalBtn" class="icon-btn" data-i18n-aria="apiSettings" aria-label="Настройки API" data-i18n-title="apiSettings" title="Настройки API">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- ===================== Главный экран: выбор режима ===================== -->
+    <section id="tab-hub" class="tab-content active" aria-labelledby="hub-title">
+      <div class="hub-hero">
+        <h1 id="hub-title" class="hub-title"><span data-i18n="hubHello">Привет,</span> <span id="hubName" class="hub-name">игрок</span>!</h1>
+        <p class="hub-subtitle" data-i18n="hubSubtitle">Выберите, чем займёмся сегодня.</p>
+      </div>
+
+      <!-- Четыре режима в ряд -->
+      <div class="mode-grid">
+        <button type="button" class="glass-card mode-card" data-go="play" style="--i:0; --accent-rgb:139, 92, 246;">
+          <span class="mode-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>
+          </span>
+          <span class="mode-title" data-i18n="modePlayTitle">Решать задачи</span>
+          <span class="mode-desc" data-i18n="modePlayDesc">Классические загадки трёх уровней сложности. За верные ответы вы получаете очки.</span>
+          <span class="mode-badge" data-i18n="modePlayBadge">+10 / +15 / +25 очков</span>
+        </button>
+
+        <button type="button" class="glass-card mode-card" data-go="solver" style="--i:1; --accent-rgb:59, 130, 246;">
+          <span class="mode-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="9" r="1.6"/><path d="M21 15l-4.6-4.6a1.5 1.5 0 0 0-2.1 0L6 18.7"/></svg>
+          </span>
+          <span class="mode-title" data-i18n="modeSolverTitle">Решатель от друга</span>
+          <span class="mode-desc" data-i18n="modeSolverDesc">Вставьте текст или скриншот загадки — ИИ найдёт подвох и разберёт решение по шагам.</span>
+          <span class="mode-badge" data-i18n="modeSolverBadge">Текст и скриншоты</span>
+        </button>
+
+        <button type="button" class="glass-card mode-card" data-go="leaderboard" style="--i:2; --accent-rgb:45, 212, 191;">
+          <span class="mode-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3"/><path d="M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+          </span>
+          <span class="mode-title" data-i18n="modeLbTitle">Рейтинг игроков</span>
+          <span class="mode-desc" data-i18n="modeLbDesc">Сравните свои очки с другими игроками и поднимитесь выше в таблице лидеров.</span>
+          <span id="hubRank" class="mode-badge">Ваше место: —</span>
+        </button>
+
+        <button type="button" id="blitzCard" class="glass-card mode-card" data-start="blitz" style="--i:3; --accent-rgb:251, 146, 60;">
+          <span class="mode-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </span>
+          <span class="mode-title" data-i18n="modeBlitzTitle">Блиц на время (60 сек)</span>
+          <span class="mode-desc" data-i18n="modeBlitzDesc">Минута на то, чтобы решить как можно больше загадок. Все очки удваиваются (×2).</span>
+          <span class="mode-badge" data-i18n="modeBlitzBadge">60 секунд, очки ×2</span>
+        </button>
+      </div>
+
+      <!-- Широкий блок 1: Загадка дня -->
+      <section id="dailyBanner" class="glass-card hub-wide daily-banner" aria-labelledby="dailyTitle">
+        <span class="daily-icon" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
+        </span>
+        <div class="daily-body">
+          <h2 id="dailyTitle" class="panel-title" data-i18n="dailyTitle">Загадка дня</h2>
+          <p class="daily-desc" data-i18n="dailyDesc">Одна непростая задача в сутки. Верный ответ приносит +50 очков, а завтра появится новая.</p>
+        </div>
+        <div class="daily-side">
+          <span id="dailyReward" class="reward-chip mono">+50</span>
+          <button type="button" id="dailyBtn" class="btn btn-primary btn-large" data-start="daily" data-i18n="dailyBtn">Решить сейчас</button>
+        </div>
+      </section>
+
+      <!-- Широкий блок 2: Прогресс и достижения -->
+      <section id="progressPanel" class="glass-card hub-wide progress-panel" aria-labelledby="progressTitle">
+        <div class="progress-level">
+          <h2 id="progressTitle" class="panel-title" data-i18n="progTitle">Ваш прогресс</h2>
+          <div class="level-head">
+            <span id="levelName" class="level-name">Новичок</span>
+            <span id="levelMeta" class="level-meta">Уровень 1 из 5</span>
+          </div>
+          <div id="levelBar" class="level-bar" role="progressbar" aria-labelledby="levelName" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span id="levelFill" class="level-fill"></span>
+          </div>
+          <ol id="levelSteps" class="level-steps">
+            <li data-level="1" class="is-current" data-i18n="lvl1">Новичок</li>
+            <li data-level="2" data-i18n="lvl2">Ученик</li>
+            <li data-level="3" data-i18n="lvl3">Логик</li>
+            <li data-level="4" data-i18n="lvl4">Эксперт</li>
+            <li data-level="5" data-i18n="lvl5">Мастер логики</li>
+          </ol>
+          <p id="levelHint" class="level-hint"></p>
+        </div>
+
+        <div class="progress-overtake">
+          <h3 class="panel-title" data-i18n="overtakeTitle">До обгона следующего игрока</h3>
+          <p id="overtakeValue" class="overtake-value mono">—</p>
+          <p id="overtakeLabel" class="overtake-label" data-i18n="overtakeUnit">очков</p>
+          <p id="overtakeWho" class="overtake-who"></p>
+        </div>
+
+        <div class="progress-badges">
+          <h3 class="panel-title" data-i18n="achTitle">Достижения</h3>
+          <ul id="badgeList" class="badge-list">
+            <li class="badge" data-ach="firstWin">
+              <span class="badge-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5L17 22l-5-3-5 3 1.5-8.5"/></svg>
+              </span>
+              <span class="badge-name" data-i18n="achFirstWin">Первая победа</span>
+              <span class="badge-desc" data-i18n="achFirstWinDesc">Решите любую загадку</span>
+              <span class="badge-state" data-i18n="achLocked">Закрыто</span>
+            </li>
+            <li class="badge" data-ach="streak5">
+              <span class="badge-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+              </span>
+              <span class="badge-name" data-i18n="achStreak">Серия 5 подряд</span>
+              <span class="badge-desc" data-i18n="achStreakDesc">5 верных ответов без ошибок</span>
+              <span class="badge-state" data-i18n="achLocked">Закрыто</span>
+            </li>
+            <li class="badge" data-ach="blitzMaster">
+              <span class="badge-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </span>
+              <span class="badge-name" data-i18n="achBlitz">Мастер блица</span>
+              <span class="badge-desc" data-i18n="achBlitzDesc">Решите 5 загадок за один блиц</span>
+              <span class="badge-state" data-i18n="achLocked">Закрыто</span>
+            </li>
+            <li class="badge" data-ach="aiFriend">
+              <span class="badge-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><path d="M8 16h.01"/><path d="M16 16h.01"/></svg>
+              </span>
+              <span class="badge-name" data-i18n="achAi">Друг ИИ</span>
+              <span class="badge-desc" data-i18n="achAiDesc">Получите разбор от ИИ-решателя</span>
+              <span class="badge-state" data-i18n="achLocked">Закрыто</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Компактная карточка: Логический факт дня -->
+      <section id="factCard" class="glass-card hub-wide fact-card" aria-labelledby="factTitle">
+        <span class="fact-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>
+        </span>
+        <div class="fact-body">
+          <h2 id="factTitle" class="fact-title" data-i18n="factTitle">Логический факт дня</h2>
+          <p id="factText" class="fact-text" aria-live="polite">…</p>
+        </div>
+        <button type="button" id="factBtn" class="btn btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/></svg>
+          <span data-i18n="factBtn">Другой факт</span>
+        </button>
+      </section>
+    </section>
+
+    <!-- ===================== Вкладка 1: Игровой режим ===================== -->
+    <section id="tab-play" class="tab-content" aria-labelledby="play-title">
+      <h1 id="play-title" class="visually-hidden" data-i18n="playHidden">Игровой режим: угадай загадку</h1>
+
+      <div class="view-toolbar">
+        <button type="button" class="btn btn-secondary back-btn" data-go="hub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          <span data-i18n="back">В главное меню</span>
+        </button>
+        <span id="playModeTag" class="mode-tag" hidden></span>
+      </div>
+
+      <!-- Блиц: обратный отсчёт, шкала времени и счёт -->
+      <div id="blitzBar" class="blitz-bar" hidden>
+        <div class="blitz-time">
+          <span class="stat-label" data-i18n="blitzTimeLabel">Осталось</span>
+          <output id="blitzTime" class="blitz-time-value mono">01:00</output>
+        </div>
+        <div class="blitz-track" role="progressbar" aria-valuemin="0" aria-valuemax="60" aria-valuenow="60" id="blitzTrack">
+          <span id="blitzFill" class="blitz-fill"></span>
+        </div>
+        <div class="blitz-score">
+          <span class="stat-label" data-i18n="blitzScoreLabel">Очки ×2</span>
+          <output id="blitzScore" class="stat-value mono">0</output>
+        </div>
+        <div class="blitz-score">
+          <span class="stat-label" data-i18n="blitzSolvedLabel">Решено</span>
+          <output id="blitzSolved" class="stat-value mono">0</output>
+        </div>
+      </div>
+
+      <div id="statsBar" class="stats-bar">
+        <div id="difficultyStat" class="stat">
+          <label class="stat-label" for="difficultySelect" data-i18n="statDifficulty">Сложность</label>
+          <select id="difficultySelect" class="select">
+            <option value="easy" data-i18n="diffEasy">Лёгкая</option>
+            <option value="medium" data-i18n="diffMedium" selected>Средняя</option>
+            <option value="hard" data-i18n="diffHard">Сложная</option>
+          </select>
+        </div>
+
+        <div class="stat">
+          <span class="stat-label" data-i18n="statTime">Время</span>
+          <output id="timerDisplay" class="stat-value mono" aria-live="off">00:00</output>
+        </div>
+
+        <div class="stat">
+          <span class="stat-label" data-i18n="statStreak">Побед подряд</span>
+          <output id="streakDisplay" class="stat-value mono">0</output>
+        </div>
+      </div>
+
+      <article class="glass-card">
+        <h2 class="card-title" data-i18n="riddleTitle">Загадка</h2>
+
+        <div id="playBody">
+          <p id="riddleText" class="riddle-text" data-i18n="riddleLoading">Загрузка загадки…</p>
+
+          <div id="hintBox" class="hint-box" hidden role="note"></div>
+
+          <div class="answer-row">
+            <label class="visually-hidden" for="userAnswerInput" data-i18n="answerLabel">Ваш ответ</label>
+            <input type="text" id="userAnswerInput" class="input" data-i18n-placeholder="answerPh" placeholder="Введите ваш ответ" autocomplete="off">
+            <button type="button" id="checkAnswerBtn" class="btn btn-primary" data-i18n="checkBtn">Проверить ответ</button>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="getHintBtn" class="btn btn-secondary">Подсказка (50 очков)</button>
+            <button type="button" id="giveUpBtn" class="btn btn-ghost" data-i18n="giveUpBtn">Показать разбор</button>
+            <button type="button" id="nextRiddleBtn" class="btn btn-primary btn-next">
+              <span data-i18n="nextBtn">Следующая загадка</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+
+          <div id="playFeedback" class="feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <!-- Итог блица -->
+        <div id="blitzResult" class="blitz-result" hidden role="status" aria-live="polite">
+          <h3 class="blitz-result-title" data-i18n="blitzOver">Время вышло!</h3>
+          <p id="blitzResultText" class="blitz-result-text"></p>
+          <div class="blitz-result-actions">
+            <button type="button" id="blitzAgainBtn" class="btn btn-primary btn-large" data-i18n="blitzAgain">Сыграть ещё раз</button>
+            <button type="button" class="btn btn-secondary btn-large" data-go="hub" data-i18n="back">В главное меню</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================== Вкладка 2: ИИ-решатель ===================== -->
+    <section id="tab-solver" class="tab-content" aria-labelledby="solver-title">
+      <h1 id="solver-title" class="visually-hidden" data-i18n="solverHidden">ИИ-решатель загадок от друга</h1>
+
+      <div class="view-toolbar">
+        <button type="button" class="btn btn-secondary back-btn" data-go="hub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          <span data-i18n="back">В главное меню</span>
+        </button>
+      </div>
+
+      <article class="glass-card">
+        <h2 class="card-title" data-i18n="friendTitle">Загадка от друга</h2>
+        <p class="card-subtitle" data-i18n="friendSub">Вставьте условие текстом, загрузите скриншот или используйте оба варианта сразу.</p>
+
+        <!-- Быстрые шаблоны: проверка в один клик -->
+        <div class="template-box">
+          <span id="tplLabel" class="field-label" data-i18n="tplLabel">Быстрые примеры — нажмите, чтобы подставить</span>
+          <div class="template-row" role="group" aria-labelledby="tplLabel">
+            <button type="button" class="tpl-btn" data-template="sheep" data-i18n="tplSheep">Овцы фермера</button>
+            <button type="button" class="tpl-btn" data-template="switches" data-i18n="tplSwitches">Три выключателя</button>
+            <button type="button" class="tpl-btn" data-template="river" data-i18n="tplRiver">Волк, коза и капуста</button>
+            <button type="button" class="tpl-btn" data-template="months" data-i18n="tplMonths">Месяцы с 28 днями</button>
+          </div>
+        </div>
+
+        <label class="field-label" for="friendRiddleInput" data-i18n="condLabel">Условие загадки</label>
+        <textarea id="friendRiddleInput" class="textarea" rows="6" data-i18n-placeholder="condPh" placeholder="Вставьте текст загадки сюда…"></textarea>
+
+        <div id="dropZone" class="drop-zone" tabindex="0" role="button" data-i18n-aria="dropAria" aria-label="Загрузить скриншот загадки">
+          <input type="file" id="imageUploadInput" accept="image/*" hidden>
+
+          <div class="drop-hint">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <p class="drop-text" data-i18n="dropText">Перетащите скриншот сюда или нажмите, чтобы выбрать файл</p>
+            <p class="drop-subtext" data-i18n="dropSub">Также можно вставить изображение из буфера обмена (Ctrl+V)</p>
+          </div>
+
+          <div id="imagePreviewContainer" class="image-preview-container" hidden>
+            <img id="imagePreview" class="image-preview" src="" alt="Предпросмотр загруженного скриншота" data-i18n-alt="previewAlt">
+            <button type="button" id="removeImageBtn" class="remove-image-btn" data-i18n-aria="removeImgAria" aria-label="Удалить изображение">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="solver-actions">
+          <button type="button" id="solveBtn" class="btn btn-primary btn-large" data-i18n="solveBtn">Разгадать загадку</button>
+          <div id="solverLoader" class="loader" hidden role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="loader-text" data-i18n="loaderText">ИИ анализирует загадку…</span>
+          </div>
+        </div>
+      </article>
+
+      <div id="solverResults" class="solver-results" hidden>
+        <details class="spoiler">
+          <summary class="spoiler-summary" data-i18n="resTrickTitle">В чём подвох</summary>
+          <div id="resTrick" class="spoiler-body"></div>
+        </details>
+
+        <details class="spoiler">
+          <summary class="spoiler-summary" data-i18n="resLogicTitle">Пошаговая логика</summary>
+          <div id="resLogic" class="spoiler-body"></div>
+        </details>
+
+        <details class="spoiler">
+          <summary class="spoiler-summary" data-i18n="resAnswerTitle">Точный ответ</summary>
+          <div id="resAnswer" class="spoiler-body"></div>
+        </details>
+
+        <div class="results-actions">
+          <button type="button" id="copyAnalysisBtn" class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span id="copyAnalysisLabel" data-i18n="copyBtn">Скопировать разбор</span>
+          </button>
+          <p class="results-actions-hint" data-i18n="copyHint">Текст разбора можно сразу отправить другу в мессенджер.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Вкладка 3: Рейтинг игроков ===================== -->
+    <section id="tab-leaderboard" class="tab-content" aria-labelledby="lb-title">
+      <div class="view-toolbar">
+        <button type="button" class="btn btn-secondary back-btn" data-go="hub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          <span data-i18n="back">В главное меню</span>
+        </button>
+      </div>
+
+      <article class="glass-card">
+        <h1 id="lb-title" class="card-title" data-i18n="lbTitle">Рейтинг игроков</h1>
+        <p class="card-subtitle" data-i18n="lbSub">Таблица лидеров по очкам. Ваше место обновляется вместе с балансом.</p>
+
+        <p id="lbSummary" class="lb-summary" role="status"></p>
+        <ol id="lbList" class="lb-list"></ol>
+      </article>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p data-i18n="footer">LogicLab — тренируйте логику и разгадывайте головоломки с ИИ.</p>
+  </footer>
+
+  <!-- Модальное окно профиля -->
+  <div id="profileModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal-content glass-card">
+      <h2 id="profileModalTitle" class="card-title">Создайте профиль</h2>
+      <p id="profileModalSubtitle" class="card-subtitle">Придумайте никнейм и выберите аватар. За регистрацию вы получите 50 стартовых очков.</p>
+
+      <div id="profileStatsBlock" class="profile-stats-grid" hidden>
+        <div class="stat">
+          <span class="stat-label" data-i18n="profPoints">Очки</span>
+          <output id="profilePoints" class="stat-value mono">0</output>
+        </div>
+        <div class="stat">
+          <span class="stat-label" data-i18n="profSolved">Решено</span>
+          <output id="profileSolved" class="stat-value mono">0</output>
+        </div>
+        <div class="stat">
+          <span class="stat-label" data-i18n="profErrors">Ошибки</span>
+          <output id="profileErrors" class="stat-value mono">0</output>
+        </div>
+      </div>
+
+      <label class="field-label" for="nicknameInput" data-i18n="nickLabel">Никнейм</label>
+      <input type="text" id="nicknameInput" class="input" data-i18n-placeholder="nickPh" placeholder="От 2 до 16 символов" maxlength="16" autocomplete="off" spellcheck="false">
+      <p id="profileError" class="field-error" role="alert" hidden></p>
+
+      <fieldset class="avatar-fieldset">
+        <legend class="field-label" data-i18n="avatarLegend">Аватар</legend>
+        <div id="avatarGrid" class="avatar-grid"></div>
+      </fieldset>
+
+      <div class="modal-actions">
+        <button type="button" id="closeProfileBtn" class="btn btn-ghost" hidden data-i18n="close">Закрыть</button>
+        <button type="button" id="saveProfileBtn" class="btn btn-primary">Начать игру</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно настроек API -->
+  <div id="apiModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
+    <div class="modal-content glass-card">
+      <h2 id="apiModalTitle" class="card-title" data-i18n="apiSettings">Настройки API</h2>
+      <p class="card-subtitle" data-i18n="apiSub">Ключ хранится только в вашем браузере и используется для запросов к выбранному провайдеру.</p>
+
+      <label class="field-label" for="apiProvider" data-i18n="providerLabel">Провайдер</label>
+      <select id="apiProvider" class="select">
+        <option value="gemini">Google Gemini</option>
+        <option value="openrouter">OpenRouter</option>
+      </select>
+
+      <label class="field-label" for="apiKeyInput" data-i18n="apiKeyLabel">API-ключ</label>
+      <input type="password" id="apiKeyInput" class="input" data-i18n-placeholder="apiKeyPh" placeholder="Вставьте ваш API-ключ" autocomplete="off">
+
+      <div class="modal-actions">
+        <button type="button" id="closeApiModalBtn" class="btn btn-ghost" data-i18n="close">Закрыть</button>
+        <button type="button" id="saveApiBtn" class="btn btn-primary" data-i18n="save">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
