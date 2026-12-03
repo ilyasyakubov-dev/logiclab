@@ -145,17 +145,17 @@
       answerLabel: 'Ваш ответ',
       answerPh: 'Введите ваш ответ',
       checkBtn: 'Проверить ответ',
-      hintBtn: 'Подсказка ({cost})',
-      hintBought: 'Подсказка открыта',
+      hintBtn: '50/50 ({cost})',
+      hintBought: '50/50 использована',
       hintPrefix: 'Подсказка: {text}',
       giveUpBtn: 'Показать разбор',
       nextBtn: 'Следующая загадка',
       fbEmpty: 'Сначала введите ответ.',
       fbCorrect: 'Верно! +{points}. {explain}',
-      fbWrong: 'Неверно. Подумайте ещё — серия побед сброшена.',
+      fbWrong: 'Неверно. Правильный ответ: {answer}. {explain} Серия побед сброшена.',
       fbRevealed: 'Ответ: {answer}. {explain}',
       fbBlitzCorrect: 'Верно! +{points}. Следующая загадка уже здесь.',
-      fbBlitzWrong: 'Неверно. Попробуйте ещё или переходите к следующей.',
+      fbBlitzWrong: 'Неверно. Ответ: {answer}. {explain}',
       notEnough: 'Не хватает очков: подсказка стоит {cost}.',
       blitzOver: 'Время вышло!',
       blitzAgain: 'Сыграть ещё раз',
@@ -319,17 +319,17 @@
       answerLabel: 'Your answer',
       answerPh: 'Type your answer',
       checkBtn: 'Check answer',
-      hintBtn: 'Hint ({cost})',
-      hintBought: 'Hint opened',
+      hintBtn: '50/50 ({cost})',
+      hintBought: '50/50 used',
       hintPrefix: 'Hint: {text}',
       giveUpBtn: 'Show solution',
       nextBtn: 'Next riddle',
       fbEmpty: 'Type an answer first.',
       fbCorrect: 'Correct! +{points}. {explain}',
-      fbWrong: 'Not quite. Think again — your streak has been reset.',
+      fbWrong: 'Not quite. Correct answer: {answer}. {explain} Your streak has been reset.',
       fbRevealed: 'Answer: {answer}. {explain}',
       fbBlitzCorrect: 'Correct! +{points}. The next riddle is here.',
-      fbBlitzWrong: 'Wrong. Try again or skip to the next one.',
+      fbBlitzWrong: 'Wrong. Answer: {answer}. {explain}',
       notEnough: 'Not enough points: a hint costs {cost}.',
       blitzOver: 'Time is up!',
       blitzAgain: 'Play again',
@@ -493,17 +493,17 @@
       answerLabel: 'Javobingiz',
       answerPh: 'Javobingizni yozing',
       checkBtn: 'Javobni tekshirish',
-      hintBtn: 'Maslahat ({cost})',
-      hintBought: 'Maslahat ochilgan',
+      hintBtn: '50/50 ({cost})',
+      hintBought: '50/50 ishlatilgan',
       hintPrefix: 'Maslahat: {text}',
       giveUpBtn: 'Yechimni koʻrsatish',
       nextBtn: 'Keyingi topishmoq',
       fbEmpty: 'Avval javob yozing.',
       fbCorrect: 'Toʻgʻri! +{points}. {explain}',
-      fbWrong: 'Notoʻgʻri. Yana oʻylab koʻring — gʻalabalar seriyasi uzildi.',
+      fbWrong: 'Notoʻgʻri. Toʻgʻri javob: {answer}. {explain} Gʻalabalar seriyasi uzildi.',
       fbRevealed: 'Javob: {answer}. {explain}',
       fbBlitzCorrect: 'Toʻgʻri! +{points}. Keyingi topishmoq tayyor.',
-      fbBlitzWrong: 'Notoʻgʻri. Yana urinib koʻring yoki keyingisiga oʻting.',
+      fbBlitzWrong: 'Notoʻgʻri. Javob: {answer}. {explain}',
       notEnough: 'Ochko yetarli emas: maslahat narxi {cost}.',
       blitzOver: 'Vaqt tugadi!',
       blitzAgain: 'Yana oʻynash',
@@ -623,6 +623,8 @@
         uz: 'Ogʻzim yoʻq, lekin javob beraman. Qulogʻim yoʻq, lekin eshitganimni takrorlayman. Meni koʻproq togʻlarda uchratasiz. Men nimaman?'
       },
       a: { ru: ['эхо'], en: ['echo', 'an echo'], uz: ['aks-sado', 'aks sado', 'akssado', 'sado', 'exo', 'aksi sado'] },
+      /* 4 варианта ответа; o[язык][c] — верный (c = индекс верного варианта) */
+      o: { ru: ['Эхо', 'Ветер', 'Тень', 'Гром'], en: ['An echo', 'The wind', 'A shadow', 'Thunder'], uz: ['Aks-sado', 'Shamol', 'Soya', 'Momaqaldiroq'] }, c: 0,
       h: { ru: 'Это не живое существо, а явление, связанное со звуком.', en: 'It is not alive; it is something that happens to sound.', uz: 'Bu tirik mavjudot emas, tovush bilan bogʻliq hodisa.' },
       e: { ru: 'Эхо — это отражённый звук: оно «отвечает» вам вашими же словами.', en: 'An echo is reflected sound: it answers you with your own words.', uz: 'Aks-sado — qaytgan tovush: u sizga oʻz soʻzlaringiz bilan javob beradi.' }
     },
@@ -634,6 +636,8 @@
         uz: 'Fermerning 17 ta qoʻyi bor edi. Toʻqqiztasidan boshqa hammasi qochib ketdi. Fermerda nechta qoʻy qoldi?'
       },
       a: { ru: ['9', 'девять'], en: ['9', 'nine'], uz: ['9', 'toʻqqiz', 'toʻqqizta'] },
+      /* 4 варианта ответа; o[язык][c] — верный (c = индекс верного варианта) */
+      o: { ru: ['9', '8', '17', '0'], en: ['9', '8', '17', '0'], uz: ['9', '8', '17', '0'] }, c: 0,
       h: { ru: 'Перечитайте слова «все, кроме».', en: 'Read the words “all but” again.', uz: '«Boshqa hammasi» soʻzlarini qayta oʻqing.' },
       e: { ru: '«Все, кроме девяти» означает, что девять овец остались на месте.', en: '“All but nine” means that nine sheep stayed.', uz: '«Toʻqqiztasidan boshqa hammasi» — demak, toʻqqiztasi qolgan.' }
     },
@@ -645,6 +649,8 @@
         uz: 'Nima qancha koʻp artsa, shuncha hoʻl boʻladi?'
       },
       a: { ru: ['полотенце'], en: ['towel', 'a towel'], uz: ['sochiq'] },
+      /* 4 варианта ответа; o[язык][c] — верный (c = индекс верного варианта) */
+      o: { ru: ['Полотенце', 'Мыло', 'Зонт', 'Расчёска'], en: ['A towel', 'A bar of soap', 'An umbrella', 'A comb'], uz: ['Sochiq', 'Sovun', 'Soyabon', 'Taroq'] }, c: 0,
       h: { ru: 'Эта вещь висит в ванной.', en: 'It hangs in the bathroom.', uz: 'Bu buyum hammomda osigʻliq turadi.' },
       e: { ru: 'Полотенце забирает влагу с вас и само намокает.', en: 'A towel takes the water off you and gets wet itself.', uz: 'Sochiq sizdagi namni oladi va oʻzi hoʻl boʻladi.' }
     },
@@ -656,6 +662,8 @@
         uz: 'Undan qancha koʻp olsangiz, shuncha kattalashadi. Bu nima?'
       },
       a: { ru: ['яма', 'дыра', 'ямка'], en: ['hole', 'a hole', 'pit', 'a pit'], uz: ['chuqur', 'chuqurlik', 'oʻra', 'teshik'] },
+      /* 4 варианта ответа; o[язык][c] — верный (c = индекс верного варианта) */
+      o: { ru: ['Яма', 'Гора', 'Куча песка', 'Воздушный шар'], en: ['A hole', 'A mountain', 'A pile of sand', 'A balloon'], uz: ['Chuqur', 'Togʻ', 'Qum uyumi', 'Shar'] }, c: 0,
       h: { ru: 'Возьмите в руки лопату.', en: 'Grab a shovel.', uz: 'Qoʻlingizga belkurak oling.' },
       e: { ru: 'Чем больше земли вынимаешь из ямы, тем она больше.', en: 'The more earth you dig out of a hole, the bigger it is.', uz: 'Chuqurdan qancha koʻp tuproq olsangiz, u shuncha kattalashadi.' }
     },
@@ -667,6 +675,8 @@
         uz: 'Quyoshli kunda ortingizdan qolmaydi, qorongʻida esa gʻoyib boʻladi. Bu nima?'
       },
       a: { ru: ['тень', 'моя тень'], en: ['shadow', 'a shadow', 'my shadow', 'your shadow'], uz: ['soya', 'soyam', 'soyangiz'] },
+      /* 4 варианта ответа; o[язык][c] — верный (c = индекс верного варианта) */
+      o: { ru: ['Тень', 'Эхо', 'Отражение', 'Дым'], en: ['A shadow', 'An echo', 'A reflection', 'Smoke'], uz: ['Soya', 'Aks-sado', 'Akslanish', 'Tutun'] }, c: 0,
       h: { ru: 'Для её появления нужен свет.', en: 'It needs light to appear.', uz: 'U paydo boʻlishi uchun yorugʻlik kerak.' },
       e: { ru: 'Тень появляется, когда тело загораживает свет; без света тени нет.', en: 'A shadow appears when a body blocks light; no light means no shadow.', uz: 'Soya jism yorugʻlikni toʻsganda paydo boʻladi; yorugʻlik boʻlmasa, soya ham yoʻq.' }
     },
@@ -678,6 +688,8 @@
         uz: 'Yilning nechta oyida 28 kun bor?'
       },
       a: { ru: ['12', 'двенадцать', 'все', 'все месяцы'], en: ['12', 'twelve', 'all', 'all of them'], uz: ['12', 'oʻn ikki', 'oʻn ikkita', 'hammasi', 'barchasi', 'hamma oyda'] },
+      /* 4 варианта ответа; o[язык][c] — верный (c = индекс верного варианта) */
+      o: { ru: ['12', '1', '6', '7'], en: ['12', '1', '6', '7'], uz: ['12', '1', '6', '7'] }, c: 0,
       h: { ru: 'Вопрос не только о тех месяцах, где ровно 28 дней.', en: 'The question is not only about months with exactly 28 days.', uz: 'Savol faqat aynan 28 kunlik oylar haqida emas.' },
       e: { ru: 'В каждом из 12 месяцев есть как минимум 28 дней.', en: 'Every one of the 12 months has at least 28 days.', uz: '12 oyning har birida kamida 28 kun bor.' }
     },
@@ -689,6 +701,8 @@
         uz: 'Nomini aytishingiz bilan nima yoʻqoladi?'
       },
       a: { ru: ['тишина', 'молчание'], en: ['silence', 'quiet'], uz: ['jimlik', 'sukunat', 'sukut'] },
+      /* 4 варианта ответа; o[язык][c] — верный (c = индекс верного варианта) */
+      o: { ru: ['Тишина', 'Темнота', 'Туман', 'Эхо'], en: ['Silence', 'Darkness', 'Fog', 'An echo'], uz: ['Jimlik', 'Qorongʻilik', 'Tuman', 'Aks-sado'] }, c: 0,
       h: { ru: 'Это связано со звуками, а точнее — с их отсутствием.', en: 'It is about sounds, or rather the lack of them.', uz: 'Bu tovushlar, toʻgʻrirogʻi, ularning yoʻqligi bilan bogʻliq.' },
       e: { ru: 'Произнося слово «тишина», вы её нарушаете.', en: 'By saying “silence” out loud you break it.', uz: '«Jimlik» soʻzini aytsangiz, uni buzasiz.' }
     },
@@ -700,6 +714,8 @@
         uz: 'U sizniki, lekin undan boshqalar sizga qaraganda ancha koʻp foydalanadi. Bu nima?'
       },
       a: { ru: ['имя', 'мое имя', 'ваше имя'], en: ['name', 'my name', 'your name'], uz: ['ism', 'ismim', 'ismingiz', 'isming'] },
+      /* 4 варианта ответа; o[язык][c] — верный (c = индекс верного варианта) */
+      o: { ru: ['Имя', 'Телефон', 'Дом', 'Возраст'], en: ['Your name', 'Your phone', 'Your house', 'Your age'], uz: ['Ism', 'Telefon', 'Uy', 'Yosh'] }, c: 0,
       h: { ru: 'Это дают человеку при рождении.', en: 'You receive it when you are born.', uz: 'Uni insonga tugʻilganda berishadi.' },
       e: { ru: 'Ваше имя чаще произносят окружающие, а не вы сами.', en: 'Others say your name much more often than you do.', uz: 'Ismingizni oʻzingizdan koʻra atrofdagilar koʻproq aytadi.' }
     },
@@ -717,6 +733,8 @@
         en: ['second', '2', '2nd', 'second place', '2nd place', 'in second', 'in second place'],
         uz: ['ikkinchi', '2', 'ikkinchi oʻrinda', 'ikkinchi oʻrin', '2-oʻrin', '2-oʻrinda', '2-chi']
       },
+      /* 4 варианта ответа; o[язык][c] — верный (c = индекс верного варианта) */
+      o: { ru: ['На втором', 'На первом', 'На третьем', 'На последнем'], en: ['Second place', 'First place', 'Third place', 'Last place'], uz: ['Ikkinchi oʻrin', 'Birinchi oʻrin', 'Uchinchi oʻrin', 'Oxirgi oʻrin'] }, c: 0,
       h: { ru: 'Вы заняли чьё-то место. Чьё именно?', en: 'You took someone’s place. Whose exactly?', uz: 'Siz kimningdir oʻrnini egalladingiz. Aynan kimning?' },
       e: { ru: 'Вы заняли место того, кого обогнали, — второе. Лидер всё ещё впереди.', en: 'You took the place of the runner you passed — second. The leader is still ahead.', uz: 'Siz oʻtib ketgan yuguruvchining oʻrnini — ikkinchisini egalladingiz. Yetakchi hali oldinda.' }
     },
@@ -728,6 +746,8 @@
         uz: '5 ta dastgoh 5 daqiqada 5 ta detal yasaydi. 100 ta dastgoh 100 ta detalni necha daqiqada yasaydi?'
       },
       a: { ru: ['5', 'пять'], en: ['5', 'five'], uz: ['5', 'besh'] },
+      /* 4 варианта ответа; o[язык][c] — верный (c = индекс верного варианта) */
+      o: { ru: ['5', '100', '20', '1'], en: ['5', '100', '20', '1'], uz: ['5', '100', '20', '1'] }, c: 0,
       h: { ru: 'Посчитайте, сколько времени тратит один станок на одну деталь.', en: 'Work out how long one machine needs for one part.', uz: 'Bitta dastgoh bitta detalga qancha vaqt sarflashini hisoblang.' },
       e: { ru: 'Один станок делает одну деталь за 5 минут, значит 100 станков сделают 100 деталей тоже за 5 минут.', en: 'One machine makes one part in 5 minutes, so 100 machines make 100 parts in 5 minutes too.', uz: 'Bitta dastgoh bitta detalni 5 daqiqada yasaydi, demak 100 ta dastgoh 100 ta detalni ham 5 daqiqada yasaydi.' }
     },
@@ -739,6 +759,8 @@
         uz: 'Tayoq va koptok birgalikda 110 tanga turadi. Tayoq koptokdan 100 tanga qimmat. Koptok necha tanga?'
       },
       a: { ru: ['5', 'пять'], en: ['5', 'five'], uz: ['5', 'besh'] },
+      /* 4 варианта ответа; o[язык][c] — верный (c = индекс верного варианта) */
+      o: { ru: ['5', '10', '100', '15'], en: ['5', '10', '100', '15'], uz: ['5', '10', '100', '15'] }, c: 0,
       h: { ru: 'Ответ не 10: проверьте разницу в цене.', en: 'It is not 10: check the price difference.', uz: 'Javob 10 emas: narxlar farqini tekshiring.' },
       e: { ru: 'Мяч — x, бита — x + 100. Тогда 2x + 100 = 110, значит x = 5.', en: 'Ball = x, bat = x + 100. So 2x + 100 = 110 and x = 5.', uz: 'Koptok — x, tayoq — x + 100. 2x + 100 = 110, demak x = 5.' }
     },
@@ -750,6 +772,8 @@
         uz: 'Hovuzdagi nilufarlar egallagan maydon har kuni ikki barobar oshadi. Butun hovuz 48 kunda qoplanadi. Hovuzning yarmi nechanchi kuni qoplangan?'
       },
       a: { ru: ['47', 'сорок седьмой', 'на сорок седьмой', 'сорок семь'], en: ['47', 'forty seven', 'forty-seventh', '47th'], uz: ['47', 'qirq yettinchi', 'qirq yetti', '47-kun', '47-kuni', '47-chi'] },
+      /* 4 варианта ответа; o[язык][c] — верный (c = индекс верного варианта) */
+      o: { ru: ['47', '24', '46', '25'], en: ['47', '24', '46', '25'], uz: ['47', '24', '46', '25'] }, c: 0,
       h: { ru: 'Идите от конца к началу.', en: 'Work backwards from the end.', uz: 'Oxiridan boshiga qarab fikrlang.' },
       e: { ru: 'За один день площадь удваивается, поэтому за день до полного зарастания была половина — это 47-й день.', en: 'The area doubles in one day, so one day before full cover it was half — day 47.', uz: 'Maydon bir kunda ikki barobar oshadi, shuning uchun toʻliq qoplanishidan bir kun oldin yarmi edi — 47-kun.' }
     },
@@ -761,6 +785,8 @@
         uz: 'Lolaning otasining besh qizi bor. Toʻrttasining ismi Nana, Nene, Nini va Nono. Beshinchisining ismi nima?'
       },
       a: { ru: ['Лола'], en: ['Lola'], uz: ['Lola'] },
+      /* 4 варианта ответа; o[язык][c] — верный (c = индекс верного варианта) */
+      o: { ru: ['Лола', 'Нуну', 'Нана', 'Нина'], en: ['Lola', 'Nunu', 'Nana', 'Nina'], uz: ['Lola', 'Nunu', 'Nana', 'Nina'] }, c: 0,
       h: { ru: 'Прочитайте самые первые слова условия.', en: 'Read the very first words of the puzzle.', uz: 'Shartning eng birinchi soʻzlarini oʻqing.' },
       e: { ru: 'Речь об отце Лолы, значит Лола — одна из пяти дочерей.', en: 'It is Lola’s father, so Lola is one of the five daughters.', uz: 'Gap Lolaning otasi haqida, demak Lola besh qizdan biri.' }
     },
@@ -772,6 +798,8 @@
         uz: 'Shifokor sizga 3 ta tabletka berib, har yarim soatda bittadan ichishni aytdi. Birinchisidan necha daqiqa oʻtgach oxirgisini ichasiz?'
       },
       a: { ru: ['60', 'шестьдесят', '1 час', 'час', 'один час'], en: ['60', 'sixty', '1 hour', 'one hour', 'an hour', 'hour'], uz: ['60', 'oltmish', '1 soat', 'bir soat', 'bir soatdan keyin'] },
+      /* 4 варианта ответа; o[язык][c] — верный (c = индекс верного варианта) */
+      o: { ru: ['60 минут', '90 минут', '30 минут', '120 минут'], en: ['60 minutes', '90 minutes', '30 minutes', '120 minutes'], uz: ['60 daqiqa', '90 daqiqa', '30 daqiqa', '120 daqiqa'] }, c: 0,
       h: { ru: 'Первую таблетку вы пьёте сразу.', en: 'You take the first pill right away.', uz: 'Birinchi tabletkani darhol ichasiz.' },
       e: { ru: 'Приёмы: 0, 30 и 60 минут. Между тремя таблетками только два промежутка.', en: 'You take them at 0, 30 and 60 minutes: three pills have only two gaps.', uz: 'Qabul vaqtlari: 0, 30 va 60-daqiqa. Uch tabletka orasida faqat ikkita oraliq bor.' }
     },
@@ -783,6 +811,8 @@
         uz: 'Qorongʻi xonadagi tortmada 10 ta qora va 10 ta oq paypoq bor. Bir xil rangli juftlik aniq chiqishi uchun kamida nechta paypoq olish kerak?'
       },
       a: { ru: ['3', 'три'], en: ['3', 'three'], uz: ['3', 'uch', 'uchta'] },
+      /* 4 варианта ответа; o[язык][c] — верный (c = индекс верного варианта) */
+      o: { ru: ['3', '2', '11', '10'], en: ['3', '2', '11', '10'], uz: ['3', '2', '11', '10'] }, c: 0,
       h: { ru: 'Цветов всего два. Представьте самый неудачный случай.', en: 'There are only two colours. Imagine the worst case.', uz: 'Rang atigi ikkita. Eng omadsiz holatni tasavvur qiling.' },
       e: { ru: 'Первые два носка могут быть разными, но третий обязательно совпадёт с одним из них.', en: 'The first two may differ, but the third must match one of them.', uz: 'Dastlabki ikkitasi har xil boʻlishi mumkin, ammo uchinchisi albatta ulardan biriga mos keladi.' }
     },
@@ -794,6 +824,8 @@
         uz: 'Oilada oʻgʻil va qiz farzandlar bor. Har bir oʻgʻil bolaning aka-ukalari soni opa-singillari soniga teng. Har bir qizning aka-ukalari opa-singillaridan ikki barobar koʻp. Oilada jami nechta farzand bor?'
       },
       a: { ru: ['7', 'семь', 'семеро'], en: ['7', 'seven'], uz: ['7', 'yetti', 'yettita'] },
+      /* 4 варианта ответа; o[язык][c] — верный (c = индекс верного варианта) */
+      o: { ru: ['7', '5', '6', '8'], en: ['7', '5', '6', '8'], uz: ['7', '5', '6', '8'] }, c: 0,
       h: { ru: 'Обозначьте число братьев и сестёр буквами и помните: себя не считают.', en: 'Use letters for brothers and sisters, and remember: nobody counts themselves.', uz: 'Oʻgʻil va qizlar sonini harf bilan belgilang va yodda tuting: hech kim oʻzini sanamaydi.' },
       e: { ru: 'Братьев b, сестёр s: b − 1 = s и b = 2(s − 1). Отсюда s = 3, b = 4, всего 7.', en: 'With b boys and g girls: b − 1 = g and b = 2(g − 1). So g = 3, b = 4, 7 in total.', uz: 'Oʻgʻillar b, qizlar q: b − 1 = q va b = 2(q − 1). Bundan q = 3, b = 4, jami 7.' }
     },
@@ -807,6 +839,8 @@
         uz: 'Yopiq eshik ortida uchta choʻgʻlanma lampa, tashqarida esa uchta oʻchirilgan tugma bor. Tugmalarni istagancha bosish mumkin. Qaysi tugma qaysi lampaga tegishli ekanini aniq bilish uchun xonaga kamida necha marta kirish kerak?'
       },
       a: { ru: ['1', 'один', 'один раз', 'однажды'], en: ['1', 'one', 'once'], uz: ['1', 'bir', 'bir marta'] },
+      /* 4 варианта ответа; o[язык][c] — верный (c = индекс верного варианта) */
+      o: { ru: ['1', '2', '3', '4'], en: ['1', '2', '3', '4'], uz: ['1', '2', '3', '4'] }, c: 0,
       h: { ru: 'Лампа может сообщить не только светом.', en: 'A bulb can tell you something besides light.', uz: 'Lampa faqat yorugʻlik orqali emas, boshqa yoʻl bilan ham maʼlumot beradi.' },
       e: { ru: 'Включите первый на несколько минут, выключите, включите второй и войдите. Горит — второй, тёплая — первый, холодная — третий.', en: 'Turn on switch 1 for a few minutes, turn it off, turn on switch 2 and enter. Lit is 2, warm is 1, cold is 3.', uz: 'Birinchisini bir necha daqiqaga yoqib oʻchiring, ikkinchisini yoqing va kiring. Yonib turgani — 2, iligʻi — 1, sovugʻi — 3.' }
     },
@@ -818,6 +852,8 @@
         uz: 'Koʻrinishi bir xil 8 ta sharcha bor, bittasi biroz ogʻirroq. Uni pallali tarozida kamida necha marta tortib aniq topish mumkin?'
       },
       a: { ru: ['2', 'два', 'за два'], en: ['2', 'two', 'twice'], uz: ['2', 'ikki', 'ikki marta'] },
+      /* 4 варианта ответа; o[язык][c] — верный (c = индекс верного варианта) */
+      o: { ru: ['2', '3', '4', '1'], en: ['2', '3', '4', '1'], uz: ['2', '3', '4', '1'] }, c: 0,
       h: { ru: 'Делите шарики на три кучки, а не на две.', en: 'Split the balls into three groups, not two.', uz: 'Sharchalarni ikkiga emas, uch guruhga ajrating.' },
       e: { ru: 'Взвесьте 3 и 3. Тяжёлую тройку (или оставшуюся пару) проверьте вторым взвешиванием.', en: 'Weigh 3 against 3. Then check the heavier trio (or the leftover pair) with a second weighing.', uz: '3 taga 3 tani torting. Soʻng ogʻir uchlikni (yoki qolgan juftlikni) ikkinchi marta torting.' }
     },
@@ -829,6 +865,8 @@
         uz: 'Dehqon boʻri, echki va karamni daryodan olib oʻtishi kerak. Qayiqqa oʻzi va faqat bitta yuk sigʻadi. Qarovsiz qolsa, boʻri echkini, echki esa karamni yeydi. Qayiq daryoni kamida necha marta kesib oʻtadi (ikkala tomonga)?'
       },
       a: { ru: ['7', 'семь'], en: ['7', 'seven'], uz: ['7', 'yetti'] },
+      /* 4 варианта ответа; o[язык][c] — верный (c = индекс верного варианта) */
+      o: { ru: ['7', '5', '9', '6'], en: ['7', '5', '9', '6'], uz: ['7', '5', '9', '6'] }, c: 0,
       h: { ru: 'Козу придётся один раз привезти обратно.', en: 'The goat has to be brought back once.', uz: 'Echkini bir marta ortga qaytarishga toʻgʻri keladi.' },
       e: { ru: 'Коза → назад пустым → волк → назад с козой → капуста → назад пустым → коза. Всего 7.', en: 'Goat over, return empty, wolf over, bring goat back, cabbage over, return empty, goat over: 7.', uz: 'Echki → boʻsh qaytish → boʻri → echki bilan qaytish → karam → boʻsh qaytish → echki. Jami 7.' }
     },
@@ -840,6 +878,8 @@
         uz: 'Tunda toʻrt kishi bitta chiroq bilan koʻprikdan oʻtadi. Bir vaqtda koʻpi bilan ikki kishi yuradi, chiroqsiz yurib boʻlmaydi. Ularga 1, 2, 5 va 10 daqiqa kerak; juftlik sekinrogʻining tezligida yuradi. Hammasi kamida necha daqiqada oʻtadi?'
       },
       a: { ru: ['17', 'семнадцать'], en: ['17', 'seventeen'], uz: ['17', 'oʻn yetti'] },
+      /* 4 варианта ответа; o[язык][c] — верный (c = индекс верного варианта) */
+      o: { ru: ['17', '19', '21', '15'], en: ['17', '19', '21', '15'], uz: ['17', '19', '21', '15'] }, c: 0,
       h: { ru: 'Двое самых медленных должны идти вместе.', en: 'The two slowest should cross together.', uz: 'Eng sekin ikki kishi birga oʻtishi kerak.' },
       e: { ru: '1 и 2 переходят (2), 1 возвращается (1), 5 и 10 переходят (10), 2 возвращается (2), 1 и 2 переходят (2): всего 17 минут.', en: '1+2 cross (2), 1 returns (1), 5+10 cross (10), 2 returns (2), 1+2 cross (2): 17 minutes.', uz: '1 va 2 oʻtadi (2), 1 qaytadi (1), 5 va 10 oʻtadi (10), 2 qaytadi (2), 1 va 2 oʻtadi (2): jami 17 daqiqa.' }
     },
@@ -851,6 +891,8 @@
         uz: 'Soat 3:15 da soat va daqiqa millari orasidagi burchak necha gradus?'
       },
       a: { ru: ['7.5', 'семь с половиной', 'семь и пять'], en: ['7.5', 'seven and a half', 'seven point five'], uz: ['7.5', 'yetti yarim', 'yetti butun onda besh'] },
+      /* 4 варианта ответа; o[язык][c] — верный (c = индекс верного варианта) */
+      o: { ru: ['7.5°', '0°', '15°', '30°'], en: ['7.5°', '0°', '15°', '30°'], uz: ['7.5°', '0°', '15°', '30°'] }, c: 0,
       h: { ru: 'Часовая стрелка тоже движется.', en: 'The hour hand moves too.', uz: 'Soat mili ham harakatlanadi.' },
       e: { ru: 'Минутная стоит на 90°. Часовая за 15 минут ушла от 90° ещё на 7,5°.', en: 'The minute hand is at 90°. In 15 minutes the hour hand moved 7.5° past 90°.', uz: 'Daqiqa mili 90° da. Soat mili 15 daqiqada 90° dan yana 7,5° siljiydi.' }
     },
@@ -862,6 +904,8 @@
         uz: '100 ta eshik yopiq. 1-oʻtishda har bir eshikning, 2-sida har ikkinchisining, 3-sida har uchinchisining holati oʻzgartiriladi va shu tarzda 100-gacha davom etadi. Nechta eshik ochiq qoladi?'
       },
       a: { ru: ['10', 'десять'], en: ['10', 'ten'], uz: ['10', 'oʻn', 'oʻnta'] },
+      /* 4 варианта ответа; o[язык][c] — верный (c = индекс верного варианта) */
+      o: { ru: ['10', '50', '100', '9'], en: ['10', '50', '100', '9'], uz: ['10', '50', '100', '9'] }, c: 0,
       h: { ru: 'У каких чисел нечётное количество делителей?', en: 'Which numbers have an odd number of divisors?', uz: 'Qaysi sonlarning boʻluvchilari soni toq?' },
       e: { ru: 'Открытыми останутся двери с номерами-квадратами: 1, 4, 9, …, 100 — всего 10.', en: 'Only square-numbered doors stay open: 1, 4, 9, …, 100 — 10 of them.', uz: 'Faqat raqami toʻliq kvadrat boʻlgan eshiklar ochiq qoladi: 1, 4, 9, …, 100 — jami 10 ta.' }
     },
@@ -873,6 +917,8 @@
         uz: '12 ta bir xil koʻrinishdagi tanga orasida bittasi qalbaki: yengilmi yoki ogʻirmi — nomaʼlum. Uni topish hamda yengil yoki ogʻirligini aniqlash uchun pallali tarozida kamida necha marta tortish kifoya qiladi?'
       },
       a: { ru: ['3', 'три', 'за три'], en: ['3', 'three'], uz: ['3', 'uch', 'uch marta'] },
+      /* 4 варианта ответа; o[язык][c] — верный (c = индекс верного варианта) */
+      o: { ru: ['3', '2', '4', '5'], en: ['3', '2', '4', '5'], uz: ['3', '2', '4', '5'] }, c: 0,
       h: { ru: 'У каждого взвешивания три исхода, а вариантов всего 24.', en: 'Each weighing has three outcomes, and there are 24 possibilities.', uz: 'Har bir tortishning uchta natijasi bor, imkoniyatlar esa 24 ta.' },
       e: { ru: 'Два взвешивания различают лишь 9 исходов из 24, а три — до 27. Начинают с 4 против 4, и схема на 3 взвешивания существует.', en: 'Two weighings distinguish only 9 outcomes, three allow up to 27. Start with 4 against 4; a 3-weighing scheme exists.', uz: 'Ikki tortish atigi 9 holatni, uchtasi 27 tagacha holatni ajratadi. 4 taga 4 tadan boshlanadi va 3 tortishli usul mavjud.' }
     },
@@ -884,6 +930,8 @@
         uz: '25 ta ot va 5 ta otga moʻljallangan yoʻlak bor. Sekundomer yoʻq. Eng tez uchta otni aniq topish uchun kamida nechta poyga kerak?'
       },
       a: { ru: ['7', 'семь'], en: ['7', 'seven'], uz: ['7', 'yetti'] },
+      /* 4 варианта ответа; o[язык][c] — верный (c = индекс верного варианта) */
+      o: { ru: ['7', '5', '6', '10'], en: ['7', '5', '6', '10'], uz: ['7', '5', '6', '10'] }, c: 0,
       h: { ru: 'Сначала пять забегов по группам, затем забег победителей.', en: 'Start with five group races, then race the winners.', uz: 'Avval guruhlar boʻyicha beshta poyga, soʻng gʻoliblar poygasi.' },
       e: { ru: '5 групповых забегов, 6-й — победителей, 7-й — пяти оставшихся претендентов на 2-е и 3-е места.', en: '5 group races, race 6 for the winners, race 7 for the five remaining contenders for 2nd and 3rd.', uz: '5 ta guruh poygasi, 6-si — gʻoliblar, 7-si — 2- va 3-oʻrinlarga davogar qolgan beshta ot.' }
     }
@@ -1042,7 +1090,7 @@
     'overtakeValue', 'overtakeLabel', 'overtakeWho', 'badgeList', 'factText', 'factBtn',
     'playModeTag', 'blitzBar', 'blitzTime', 'blitzTrack', 'blitzFill', 'blitzScore', 'blitzSolved',
     'statsBar', 'difficultyStat', 'difficultySelect', 'timerDisplay', 'streakDisplay',
-    'playBody', 'riddleText', 'hintBox', 'userAnswerInput', 'checkAnswerBtn', 'getHintBtn',
+    'playBody', 'riddleText', 'hintBox', 'optionsGrid', 'getHintBtn',
     'giveUpBtn', 'nextRiddleBtn', 'playFeedback', 'blitzResult', 'blitzResultText', 'blitzAgainBtn',
     'friendRiddleInput', 'dropZone', 'imageUploadInput', 'imagePreviewContainer', 'imagePreview',
     'removeImageBtn', 'solveBtn', 'solverLoader', 'solverResults', 'resTrick', 'resLogic',
@@ -1533,7 +1581,6 @@
         previous.classList.remove('leaving');
         target.classList.add('active');
         window.scrollTo({ top: 0, behavior: 'instant' });
-        if (name === 'play') focusAnswer();
       }, 220);
     }
 
@@ -1560,6 +1607,10 @@
     riddle: null,
     closed: false,          // загадка решена или разобрана
     feedback: null,         // { type, key, points }
+    order: [0, 1, 2, 3],    // порядок показа вариантов (индексы в riddle.o)
+    removed: [],            // варианты, убранные подсказкой 50/50
+    chosen: null,           // индекс выбранного варианта
+    advanceId: null,        // таймер автоперехода в блице
     elapsed: 0,
     timerId: null,
     classic: null,          // сохранённая классическая загадка
@@ -1601,23 +1652,23 @@
     }, 250);
   }
 
-  function resetAnswerField() {
-    el.userAnswerInput.value = '';
-    el.userAnswerInput.classList.remove('success', 'error');
-  }
-
-  function focusAnswer() {
-    /* На сенсорных экранах не открываем клавиатуру без запроса */
-    if (!openModals().length && window.matchMedia('(pointer: fine)').matches && !el.userAnswerInput.disabled) {
-      el.userAnswerInput.focus({ preventScroll: true });
-    }
+  /* Подсказка 50/50: прячем два заведомо неверных варианта */
+  function applyFiftyFifty() {
+    const wrong = [0, 1, 2, 3].filter((i) => i !== game.riddle.c);
+    game.removed = shuffle(wrong).slice(0, 2);
   }
 
   function loadRiddle(riddle) {
+    clearTimeout(game.advanceId);
+    game.advanceId = null;
     game.riddle = riddle;
     game.closed = false;
     game.feedback = null;
-    resetAnswerField();
+    game.chosen = null;
+    game.order = shuffle([0, 1, 2, 3]);
+    game.removed = [];
+    /* Уже оплаченная 50/50 действует и при повторном показе загадки */
+    if (game.mode !== 'blitz' && state.hints.includes(riddle.id)) applyFiftyFifty();
   }
 
   function startClassic() {
@@ -1626,6 +1677,8 @@
     const saved = game.classic;
     if (saved && !saved.closed && saved.riddle.level === state.difficulty) {
       loadRiddle(saved.riddle);
+      game.order = saved.order;
+      game.removed = saved.removed;
       game.elapsed = saved.elapsed;
     } else {
       loadRiddle(drawRiddle(state.difficulty, saved ? saved.riddle.id : null));
@@ -1638,7 +1691,7 @@
   /* Запоминаем классическую загадку перед переходом в другой режим или экран */
   function rememberClassic() {
     if (game.mode === 'classic' && game.riddle) {
-      game.classic = { riddle: game.riddle, elapsed: game.elapsed, closed: game.closed };
+      game.classic = { riddle: game.riddle, elapsed: game.elapsed, closed: game.closed, order: game.order.slice(), removed: game.removed.slice() };
     }
   }
 
@@ -1675,6 +1728,8 @@
   function stopBlitz() {
     const b = game.blitz;
     clearInterval(b.timerId);
+    clearTimeout(game.advanceId);
+    game.advanceId = null;
     b.timerId = null;
     b.active = false;
     b.over = false;
@@ -1707,7 +1762,6 @@
     b.timerId = setInterval(tickBlitz, 200);
     renderPlay();
     showScreen('play');
-    focusAnswer();
   }
 
   function tickBlitz() {
@@ -1763,8 +1817,47 @@
     if (fb.type) el.playFeedback.classList.add(fb.type);
     el.playFeedback.textContent = t(fb.key, {
       points: fb.points ? pointsText(fb.points) : '',
-      answer: riddle.a[lang][0],
+      answer: riddle.o[lang][riddle.c],
       explain: riddle.e[lang]
+    });
+  }
+
+  /* Кнопки вариантов: DOM пересобирается только при смене загадки, порядка или языка */
+  function renderOptions() {
+    const { riddle, order, removed } = game;
+    const grid = el.optionsGrid;
+    const signature = `${riddle.id}|${lang}|${order.join('')}`;
+
+    if (grid.dataset.sig !== signature) {
+      grid.dataset.sig = signature;
+      grid.replaceChildren();
+      order.forEach((index, position) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn';
+        btn.dataset.index = String(index);
+        const key = document.createElement('span');
+        key.className = 'option-key';
+        key.setAttribute('aria-hidden', 'true');
+        key.textContent = 'ABCD'[position];
+        const label = document.createElement('span');
+        label.className = 'option-label';
+        label.textContent = riddle.o[lang][index];
+        btn.append(key, label);
+        grid.appendChild(btn);
+      });
+    }
+
+    grid.setAttribute('aria-label', t('answerLabel'));
+    grid.classList.toggle('is-locked', game.closed);
+    $$('.option-btn', grid).forEach((btn) => {
+      const index = Number(btn.dataset.index);
+      const isRemoved = removed.includes(index) && !game.closed;
+      btn.classList.toggle('is-removed', isRemoved);
+      btn.classList.toggle('is-correct', game.closed && index === riddle.c);
+      btn.classList.toggle('is-wrong', game.closed && game.chosen === index && index !== riddle.c);
+      btn.disabled = game.closed || isRemoved;
+      btn.setAttribute('aria-hidden', isRemoved ? 'true' : 'false');
     });
   }
 
@@ -1797,12 +1890,11 @@
     el.riddleText.removeAttribute('data-i18n');
     el.riddleText.textContent = riddle.q[lang];
 
-    const bought = !isBlitz && state.hints.includes(riddle.id);
-    el.hintBox.hidden = !bought;
-    el.hintBox.textContent = bought ? t('hintPrefix', { text: riddle.h[lang] }) : '';
+    /* Текстовая подсказка заменена на 50/50, поле подсказки не используется */
+    el.hintBox.hidden = true;
+    el.hintBox.textContent = '';
 
-    el.userAnswerInput.disabled = game.closed;
-    el.checkAnswerBtn.disabled = game.closed;
+    renderOptions();
     el.getHintBtn.hidden = isBlitz;
     el.giveUpBtn.hidden = isBlitz;
     el.giveUpBtn.disabled = game.closed;
@@ -1811,51 +1903,11 @@
     renderFeedback();
   }
 
-  /* Приводим ответ к единому виду: регистр, «ё», апострофы, знаки препинания */
-  function normalizeAnswer(text) {
-    return String(text)
-      .toLowerCase()
-      .normalize('NFC')
-      .replace(/ё/g, 'е')
-      .replace(/['’‘ʻʼ`´]/g, '')
-      .replace(/(\d),(\d)/g, '$1.$2')
-      .replace(/[^\p{L}\p{N}.]+/gu, ' ')
-      .replace(/(?<!\d)\.|\.(?!\d)/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
-  }
-
-  const FILLERS = new Set([
-    'это', 'я', 'ответ', 'думаю', 'наверное', 'будет', 'их', 'всего',
-    'the', 'a', 'an', 'it', 'is', 'its', 'answer', 'i', 'think',
-    'bu', 'javob', 'menimcha', 'jami'
-  ]);
-
-  function isCorrect(input, riddle) {
-    const normalized = normalizeAnswer(input);
-    if (!normalized) return false;
-    const accepted = new Set(LANGS.flatMap((code) => riddle.a[code]).map(normalizeAnswer));
-    if (accepted.has(normalized)) return true;
-
-    const words = normalized.split(' ').filter((word) => !FILLERS.has(word));
-    if (accepted.has(words.join(' '))) return true;
-
-    const units = new Set((UNITS[riddle.units] || []).map(normalizeAnswer));
-    return accepted.has(words.filter((word) => !units.has(word)).join(' '));
-  }
-
-  function checkAnswer() {
+  function checkAnswer(index) {
     const { riddle, mode, blitz } = game;
     if (!riddle || game.closed || (mode === 'blitz' && !blitz.active)) return;
     /* Время могло истечь между тиками таймера */
     if (mode === 'blitz' && Date.now() >= blitz.endsAt) { finishBlitz(); return; }
-
-    if (!normalizeAnswer(el.userAnswerInput.value)) {
-      replayClass(el.userAnswerInput, 'error');
-      toast(t('fbEmpty'), 'warning', 2500);
-      el.userAnswerInput.focus();
-      return;
-    }
 
     /* Наступил новый день, пока была открыта загадка дня */
     if (mode === 'daily' && game.dailyDate !== dateKey()) {
@@ -1870,13 +1922,20 @@
       return;
     }
 
-    if (!isCorrect(el.userAnswerInput.value, riddle)) {
+    const anchor = $$('.option-btn', el.optionsGrid).find((btn) => Number(btn.dataset.index) === index) || el.optionsGrid;
+    game.chosen = index;
+    game.closed = true;
+
+    /* Неверный вариант: ошибка, сброс серии, разбор. Попытка одна — повторный клик заблокирован */
+    if (index !== riddle.c) {
+      if (mode !== 'blitz') stopTimer();
+      if (mode === 'daily') state.daily = { date: game.dailyDate, status: 'revealed' };
+      markDone(riddle.id);
       registerError();
       game.feedback = { type: 'error', key: mode === 'blitz' ? 'fbBlitzWrong' : 'fbWrong' };
-      renderFeedback();
-      replayClass(el.userAnswerInput, 'error');
+      renderPlay();
       replayClass(el.playBody.closest('.glass-card'), 'shake');
-      el.userAnswerInput.select();
+      renderDaily();
       return;
     }
 
@@ -1885,26 +1944,31 @@
       blitz.score += gain;
       blitz.solved += 1;
       markDone(riddle.id);
-      pointsPopup(gain, el.checkAnswerBtn);
+      pointsPopup(gain, anchor);
       registerCorrect(gain);
       if (blitz.solved >= BLITZ_MASTER_GOAL) unlock('blitzMaster');
-      nextBlitzRiddle();
       game.feedback = { type: 'success', key: 'fbBlitzCorrect', points: gain };
       renderPlay();
-      el.userAnswerInput.focus({ preventScroll: true });
+      /* Через 0.6 с автоматически показываем следующую загадку */
+      clearTimeout(game.advanceId);
+      game.advanceId = setTimeout(() => {
+        game.advanceId = null;
+        if (game.mode !== 'blitz' || !game.blitz.active || game.riddle !== riddle) return;
+        if (Date.now() >= game.blitz.endsAt) { finishBlitz(); return; }
+        nextBlitzRiddle();
+        renderPlay();
+      }, 600);
       return;
     }
 
     const gain = mode === 'daily' ? DAILY_REWARD : REWARDS[riddle.level];
-    game.closed = true;
     stopTimer();
     if (mode === 'daily') state.daily = { date: game.dailyDate, status: 'solved' };
     markDone(riddle.id);
-    pointsPopup(gain, el.checkAnswerBtn);
+    pointsPopup(gain, anchor);
     registerCorrect(gain);
     game.feedback = { type: 'success', key: 'fbCorrect', points: gain };
     renderPlay();
-    el.userAnswerInput.classList.add('success');
     renderDaily();
   }
 
@@ -1919,6 +1983,7 @@
     pointsPopup(-HINT_COST, el.getHintBtn);
     state.points -= HINT_COST;
     state.hints.push(riddle.id);
+    applyFiftyFifty();
     saveState();
     renderHeader();
     renderProgress();
@@ -1952,7 +2017,6 @@
       return;
     }
     renderPlay();
-    focusAnswer();
   }
 
   function changeDifficulty() {
@@ -2409,14 +2473,11 @@
 
     el.factBtn.addEventListener('click', nextFact);
 
-    el.checkAnswerBtn.addEventListener('click', checkAnswer);
-    el.userAnswerInput.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' && !event.isComposing && !event.repeat) {
-        event.preventDefault();
-        checkAnswer();
-      }
+    el.optionsGrid.addEventListener('click', (event) => {
+      const btn = event.target.closest('.option-btn');
+      if (!btn || btn.disabled || !el.optionsGrid.contains(btn)) return;
+      checkAnswer(Number(btn.dataset.index));
     });
-    el.userAnswerInput.addEventListener('input', () => el.userAnswerInput.classList.remove('error'));
     el.getHintBtn.addEventListener('click', buyHint);
     el.giveUpBtn.addEventListener('click', giveUp);
     el.nextRiddleBtn.addEventListener('click', nextRiddle);
